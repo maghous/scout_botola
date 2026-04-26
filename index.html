@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Botola Scout — Plateforme d'Analyse Joueurs</title>
+  <meta name="description" content="Plateforme de scouting analytique pour la Botola Pro marocaine. Analysez les performances de 347 joueurs."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Google tag (gtag.js) - Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    // Remplacez 'G-XXXXXXXXXX' par votre propre ID de suivi Google Analytics 4
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+
+<!-- ===== LOADING OVERLAY ===== -->
+<div id="loading-overlay" class="loading-overlay">
+  <div class="loading-content">
+    <div class="loader-soccer-wrap">
+      <div class="loader-soccer"><i class="ph-fill ph-soccer-ball"></i></div>
+    </div>
+    <div class="loading-text">Initialisation des données Botola...</div>
+    <div class="loading-sub">Analyse de 54 métriques par joueur</div>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-content">
+    <div class="nav-logo">
+      <div class="logo-icon"><i class="ph-fill ph-soccer-ball"></i></div>
+      <div class="logo-text">
+        <span class="logo-main">Botola Scout</span>
+        <span class="logo-sub">Botola Pro 25-26</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-page="home" id="nav-home"><i class="ph ph-house"></i> Accueil</a>
+      <a href="#" class="nav-link" data-page="players" id="nav-players"><i class="ph ph-users"></i> Joueurs</a>
+      <a href="#" class="nav-link" data-page="compare" id="nav-compare"><i class="ph ph-scales"></i> Comparer</a>
+      <a href="#" class="nav-link" data-page="radar" id="nav-radar"><i class="ph ph-circle-dashed"></i> Radar</a>
+      <a href="#" class="nav-link" data-page="career" id="nav-career"><i class="ph ph-trend-up"></i> Carrière</a>
+      <a href="#" class="nav-link" data-page="rapport" id="nav-rapport"><i class="ph ph-file-text"></i> Rapport</a>
+      <a href="#" class="nav-link" data-page="analyse" id="nav-analyse"><i class="ph ph-chart-line-up"></i> Analyse Stats</a>
+      <a href="#" class="nav-link" data-page="teams" id="nav-teams"><i class="ph ph-shield-chevron"></i> Équipes</a>
+      <a href="#" class="nav-link" data-page="verdict" id="nav-verdict"><i class="ph ph-diamond"></i> Verdict Scout</a>
+    </div>
+    <div class="nav-stats-pill">
+      <span id="total-count">—</span> joueurs
+    </div>
+  </div>
+</nav>
+
+<!-- ===== PAGES CONTAINER ===== -->
+<div class="pages-container">
+
+  <!-- ===== PAGE: HOME ===== -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-bg">
+        <div class="hero-orb orb1"></div>
+        <div class="hero-orb orb2"></div>
+        <div class="hero-orb orb3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge"><i class="ph-fill ph-trophy"></i> Botola Pro 25-26 · Saison en cours</div>
+        <h1 class="hero-title modern-hero-title">
+          <span class="modern-top">La donnée au service</span><br/>
+          <span class="modern-bottom">du football marocain</span>
+        </h1>
+        <p class="hero-subtitle">
+          Plateforme analytique pour scouts & entraîneurs · Données en temps réel · 54 métriques par 90 min
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="navigateTo('players')">
+            <span>Explorer les joueurs</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn-secondary" onclick="navigateTo('compare')">
+            Comparer
+          </button>
+          <a href="https://x.com/mchi0432" target="_blank" class="btn-secondary" style="text-decoration:none; display:flex; align-items:center; gap:8px">
+            <i class="ph-bold ph-twitter-logo"></i> Contacter @mchi0432
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card" onclick="navigateTo('players', 'GK')">
+          <div class="stat-icon gk-color"><i class="ph-bold ph-hand-palm"></i></div>
+          <div class="stat-number" id="count-gk">0</div>
+          <div class="stat-label">Gardiens</div>
+          <div class="stat-arrow">→</div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('players', 'Defender')">
+          <div class="stat-icon def-color"><i class="ph-bold ph-shield"></i></div>
+          <div class="stat-number" id="count-def">0</div>
+          <div class="stat-label">Défenseurs</div>
+          <div class="stat-arrow">→</div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('players', 'Midfielder')">
+          <div class="stat-icon mid-color"><i class="ph-bold ph-intersect"></i></div>
+          <div class="stat-number" id="count-mid">0</div>
+          <div class="stat-label">Milieux</div>
+          <div class="stat-arrow">→</div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('players', 'Attacker')">
+          <div class="stat-icon att-color"><i class="ph-bold ph-lightning"></i></div>
+          <div class="stat-number" id="count-att">0</div>
+          <div class="stat-label">Attaquants</div>
+          <div class="stat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Guide for New Users -->
+    <div class="section-container" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), transparent); border: 1px solid rgba(139, 92, 246, 0.1); border-radius: var(--radius-xl); padding: 32px; margin-bottom: 48px;">
+      <h2 class="section-title" style="margin-bottom: 20px;"><i class="ph-bold ph-book-open"></i> Guide Rapide du Scout</h2>
+      <div class="guide-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;">
+        <div class="guide-item">
+          <div style="font-size: 24px; margin-bottom: 12px; color: var(--accent-blue)"><i class="ph-bold ph-magnifying-glass"></i></div>
+          <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">EXPLORER</div>
+          <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">Filtrer par club pour trouver des cibles dans la Botola.</p>
+        </div>
+        <div class="guide-item">
+          <div style="font-size: 24px; margin-bottom: 12px; color: var(--accent-green)"><i class="ph-bold ph-chart-bar"></i></div>
+          <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">ANALYSER</div>
+          <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">Consultez les percentiles pour comprendre le profil réel.</p>
+        </div>
+        <div class="guide-item">
+          <div style="font-size: 24px; margin-bottom: 12px; color: var(--accent-orange)"><i class="ph-bold ph-scales"></i></div>
+          <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">COMPARER</div>
+          <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">Utilisez le face-à-face pour choisir entre deux joueurs.</p>
+        </div>
+        <div class="guide-item">
+          <div style="font-size: 24px; margin-bottom: 12px; color: var(--accent-purple)"><i class="ph-bold ph-diamond"></i></div>
+          <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">DÉCIDER</div>
+          <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">Le <strong>Verdict Scout</strong> donne le feu vert final selon votre tactique.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics Glossary -->
+    <details class="section-container" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 5px 20px; cursor: pointer; margin-bottom: 48px;">
+      <summary style="font-weight: 800; font-size: 13px; color: var(--accent-blue); padding: 12px 0;"><i class="ph-bold ph-books"></i> Glossaire des Métriques (C'est quoi npxG, xA, etc. ?)</summary>
+      <div style="padding: 20px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid var(--border); cursor: default;">
+        <div style="font-size: 12px;"><strong style="color:var(--accent-green)">npxG</strong> : Buts attendus hors penalty. Mesure la qualité des occasions.</div>
+        <div style="font-size: 12px;"><strong style="color:var(--accent-green)">xA</strong> : Passes décisives attendues. Mesure la créativité pure.</div>
+        <div style="font-size: 12px;"><strong style="color:var(--accent-green)">PAdj</strong> : "Possession Adjusted". Statistique normalisée selon la possession de l'équipe.</div>
+        <div style="font-size: 12px;"><strong style="color:var(--accent-green)">Passes Prog.</strong> : Passes qui font avancer le jeu d'au moins 10m vers le but adverse.</div>
+      </div>
+    </details>
+
+    <!-- Top Players Preview -->
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title"><i class="ph-fill ph-fire" style="color:var(--accent-red)"></i> Top performers</h2>
+        <button class="see-all-btn" onclick="navigateTo('players')">Voir tous →</button>
+      </div>
+      <div class="top-players-grid" id="top-players-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <!-- Teams distribution -->
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title"><i class="ph-bold ph-stadium"></i> Clubs représentés</h2>
+      </div>
+      <div class="teams-cloud" id="teams-cloud">
+        <!-- Filled by JS -->
+      </div>
+      <div style="margin-top:24px; text-align:center">
+        <button class="btn-secondary" onclick="navigateTo('teams')"><i class="ph ph-shield-chevron"></i> Voir l'analyse globale des clubs</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: PLAYERS ===== -->
+  <div class="page" id="page-players">
+    <div class="page-header">
+      <h1 class="page-title">Base de données joueurs</h1>
+      <p class="page-subtitle">Explorez et filtrez les joueurs de la Botola Pro</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar" id="filters-bar">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Rechercher un joueur, club..."/>
+      </div>
+      <div class="filter-chips">
+        <button class="chip active" data-filter="all" id="filter-all">Tous</button>
+        <button class="chip gk-chip" data-filter="GK" id="filter-gk"><i class="ph ph-hand-palm"></i> GK</button>
+        <button class="chip def-chip" data-filter="Defender" id="filter-def"><i class="ph ph-shield"></i> Défenseurs</button>
+        <button class="chip mid-chip" data-filter="Midfielder" id="filter-mid"><i class="ph ph-intersect"></i> Milieux</button>
+        <button class="chip att-chip" data-filter="Attacker" id="filter-att"><i class="ph ph-lightning"></i> Attaquants</button>
+      </div>
+      <div class="sort-wrapper">
+        <label class="sort-label">Saison</label>
+        <select id="season-select" class="sort-select">
+          <option value="Botola Pro 25-26">2025 - 2026</option>
+          <option value="Botola Pro 24-25">2024 - 2025</option>
+          <option value="Botola Pro 23-24">2023 - 2024</option>
+          <option value="Botola Pro 22-23">2022 - 2023</option>
+          <option value="Botola Pro 21-22">2021 - 2022</option>
+          <option value="Botola Pro 20-21">2020 - 2021</option>
+          <option value="Botola Pro 19-20">2019 - 2020</option>
+          <option value="Botola Pro 18-19">2018 - 2019</option>
+          <option value="Botola Pro 17-18">2017 - 2018</option>
+        </select>
+      </div>
+
+      <div class="sort-wrapper">
+        <label class="sort-label">Trier par</label>
+        <select id="sort-select" class="sort-select">
+          <option value="name">A → Z (Nom)</option>
+          <option value="score_desc">Rating Global (Max → Min)</option>
+          <option value="age_asc">Âge (Jeunes d'abord)</option>
+          <option value="goals">Efficacité (npxG)</option>
+          <option value="passes">Progression (Passes Prog)</option>
+          <option value="assists">Créativité (xA)</option>
+          <option value="duels">Combativité (Duels %)</option>
+          <option value="dribbles">Percussion (Dribbles %)</option>
+          <option value="intercept">Anticipation (Interceptions)</option>
+          <option value="crosses">Centres (Précision %)</option>
+          <option value="saves">Arrêts (Gardiens %)</option>
+        </select>
+      </div>
+      <div class="results-info">
+        <span id="results-count">...</span> résultats
+      </div>
+    </div>
+
+    <!-- Players Grid -->
+    <div class="players-grid" id="players-grid">
+      <!-- Filled by JS -->
+    </div>
+
+    <!-- Load More -->
+    <div class="load-more-wrapper">
+      <button class="btn-load-more" id="load-more-btn">Charger plus</button>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: PLAYER DETAIL ===== -->
+  <div class="page" id="page-detail">
+    <button class="back-btn" onclick="goBack()">
+      <i class="ph ph-arrow-left"></i>
+      Retour
+    </button>
+    <div id="player-detail-content">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <!-- ===== PAGE: COMPARE ===== -->
+  <div class="page" id="page-compare">
+    <div class="page-header">
+      <h1 class="page-title">Comparaison joueurs</h1>
+      <p class="page-subtitle">Sélectionnez deux joueurs pour comparer leurs profils</p>
+    </div>
+    <div class="compare-selectors">
+      <div class="compare-slot" id="slot-a">
+        <div class="slot-label">Joueur A</div>
+        <div class="slot-search">
+          <input type="text" id="compare-search-a" class="compare-input" placeholder="Rechercher joueur A..." autocomplete="off"/>
+          <div class="compare-dropdown" id="dropdown-a"></div>
+        </div>
+        <div class="selected-player-card" id="selected-a">
+          <div class="empty-slot">Aucun joueur sélectionné</div>
+        </div>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="compare-slot" id="slot-b">
+        <div class="slot-label">Joueur B</div>
+        <div class="slot-search">
+          <input type="text" id="compare-search-b" class="compare-input" placeholder="Rechercher joueur B..." autocomplete="off"/>
+          <div class="compare-dropdown" id="dropdown-b"></div>
+        </div>
+        <div class="selected-player-card" id="selected-b">
+          <div class="empty-slot">Aucun joueur sélectionné</div>
+        </div>
+      </div>
+    </div>
+    <div id="compare-result" class="compare-result"></div>
+  </div>
+
+  <!-- ===== PAGE: RADAR ===== -->
+  <div class="page" id="page-radar">
+    <div class="page-header">
+      <h1 class="page-title">Radar de performance</h1>
+      <p class="page-subtitle">Visualisez le profil complet d'un joueur</p>
+    </div>
+    <div class="radar-controls-grid">
+      <div class="control-group">
+        <label class="sort-label">Mode d'analyse</label>
+        <select id="radar-mode-select" class="sort-select" onchange="updateRadarMode()">
+          <option value="single">Vue Unique</option>
+          <option value="compare">Comparaison de Joueurs</option>
+          <option value="evolution">Évolution Saisonnière</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label class="sort-label">Profil des Axes</label>
+        <select id="radar-preset-select" class="sort-select" onchange="refreshRadar()">
+          <option value="default">Équilibré (Poste)</option>
+          <option value="attack">Offensif & Danger</option>
+          <option value="defense">Défensif & Physique</option>
+          <option value="passing">Volume & Relance</option>
+        </select>
+      </div>
+      <div class="control-group" style="display:flex; align-items:center; gap:8px; padding-top:20px">
+        <input type="checkbox" id="radar-show-avg" onchange="refreshRadar()" style="cursor:pointer; width:18px; height:18px">
+        <label for="radar-show-avg" class="sort-label" style="cursor:pointer">Afficher moyenne poste</label>
+      </div>
+      <div class="control-group" style="padding-top:14px">
+        <button class="btn-primary" onclick="exportRadar()" style="width:100%; justify-content:center; gap:8px">
+          <i class="ph-bold ph-download-simple"></i>
+          Exporter Radar Image
+        </button>
+      </div>
+    </div>
+
+    <div class="radar-layout">
+      <div class="radar-search-panel">
+        <div id="radar-slot-a">
+          <div class="slot-label">Joueur Principal (A)</div>
+          <input type="text" id="radar-search-a" class="search-input" placeholder="Chercher un joueur..." autocomplete="off"/>
+          <div class="radar-dropdown" id="radar-dropdown-a"></div>
+          <div id="radar-player-info-a" class="radar-player-info"></div>
+        </div>
+
+        <div id="radar-slot-b" style="margin-top:24px; display:none">
+          <div class="slot-label" id="radar-label-b">Joueur B</div>
+          <div id="radar-search-b-wrap">
+            <input type="text" id="radar-search-b" class="search-input" placeholder="Chercher un comparatif..." autocomplete="off"/>
+            <div class="radar-dropdown" id="radar-dropdown-b"></div>
+          </div>
+          <div id="radar-player-info-b" class="radar-player-info"></div>
+        </div>
+      </div>
+      <div class="radar-chart-panel">
+        <canvas id="radar-canvas" width="600" height="600"></canvas>
+        <div id="radar-empty" class="radar-empty">
+          <div class="radar-empty-icon"><i class="ph ph-broadcast"></i></div>
+          <p>Sélectionnez un joueur pour afficher son radar</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: RAPPORT TACTIQUE ===== -->
+  <div class="page" id="page-rapport">
+    <div class="page-header">
+      <h1 class="page-title"><i class="ph ph-file-text"></i> Rapport Tactique</h1>
+      <p class="page-subtitle">Générez une fiche de scouting complète et automatisée</p>
+    </div>
+
+    <!-- Search -->
+    <div class="rapport-search-bar">
+      <div class="search-wrapper" style="max-width:480px">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="rapport-search" class="search-input" placeholder="Rechercher un joueur..." autocomplete="off"/>
+        <div class="compare-dropdown" id="rapport-dropdown"></div>
+      </div>
+      <div class="fit-selector">
+        <label class="sort-label">Système cible (Fit)</label>
+        <select id="fit-system-select" class="sort-select">
+          <option value="4-3-3">4-3-3</option>
+          <option value="4-2-3-1">4-2-3-1</option>
+          <option value="4-4-2">4-4-2</option>
+          <option value="3-5-2">3-5-2</option>
+          <option value="3-4-3">3-4-3</option>
+          <option value="5-3-2">5-3-2</option>
+          <option value="4-1-4-1">4-1-4-1</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="generate-rapport-btn" onclick="generateRapport()" disabled>
+        <span>Générer le rapport</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- Rapport Output -->
+    <div id="rapport-output" class="rapport-output">
+      <div class="rapport-empty">
+        <div class="rapport-empty-icon"><i class="ph ph-file-text"></i></div>
+        <p>Sélectionnez un joueur et cliquez sur <strong>Générer le rapport</strong></p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:8px">Le système analysera ses données pour produire une fiche tactique complète</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: ANALYSE STATS ===== -->
+  <div class="page" id="page-analyse">
+    <div class="page-header">
+      <h1 class="page-title"><i class="ph ph-chart-line-up"></i> Analyse Statistique</h1>
+      <p class="page-subtitle">Percentiles · Radar 4 axes · Scatter Plot · Top 5 Botola Pro</p>
+    </div>
+
+    <!-- Search bar -->
+    <div class="rapport-search-bar">
+      <div class="search-wrapper" style="max-width:480px;position:relative">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="analyse-search" class="search-input" placeholder="Rechercher un joueur..." autocomplete="off"/>
+        <div class="compare-dropdown" id="analyse-dropdown"></div>
+      </div>
+      <button class="btn-primary" id="generate-analyse-btn" onclick="generateAnalyse()" disabled>
+        <span>Analyser</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- Output -->
+    <div id="analyse-output" class="rapport-output">
+      <div class="rapport-empty">
+        <div class="rapport-empty-icon"><i class="ph ph-chart-line-up"></i></div>
+        <p>Sélectionnez un joueur pour générer son analyse statistique complète</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:8px">Percentiles comparatifs par saison · Analyse de position relative</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: CAREER EVOLUTION ===== -->
+  <div class="page" id="page-career">
+    <div class="page-header">
+      <h1 class="page-title"><i class="ph ph-trend-up"></i> Évolution de Carrière</h1>
+      <p class="page-subtitle">Historique de performance · Trajectoire de score · Stabilité par club</p>
+    </div>
+
+    <div class="rapport-search-bar">
+      <div class="search-wrapper" style="max-width:480px;position:relative">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="career-search" class="search-input" placeholder="Chercher un joueur..." autocomplete="off">
+        <div class="compare-dropdown" id="career-dropdown"></div>
+      </div>
+      <button class="btn-primary" id="generate-career-btn" onclick="generateCareer()" disabled>
+        <span>Voir parcours</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div id="career-output" class="rapport-output">
+      <div class="rapport-empty">
+        <div class="rapport-empty-icon"><i class="ph ph-clock-counter-clockwise"></i></div>
+        <p>Sélectionnez un joueur pour visualiser sa progression historique dans la base de données</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:8px">Le système regroupera tous les enregistrements du joueur depuis 2017</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: VERDICT SCOUT ===== -->
+  <div class="page" id="page-verdict">
+    <div class="page-header">
+      <h1 class="page-title"><i class="ph ph-diamond"></i> Verdict Recrutement</h1>
+      <p class="page-subtitle">Comparaison marché, calcul de rentabilité et recommandation finale</p>
+    </div>
+
+    <div class="rapport-search-bar">
+      <div class="search-wrapper" style="max-width:480px;position:relative">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="verdict-search" class="search-input" placeholder="Chercher une cible (Saison 25-26)..." autocomplete="off">
+        <div class="compare-dropdown" id="verdict-dropdown"></div>
+      </div>
+      <div class="fit-selector">
+        <label class="sort-label">Système Tactique Cible</label>
+        <select id="verdict-system-select" class="sort-select">
+          <option value="4-3-3">4-3-3 (Offensif)</option>
+          <option value="4-2-3-1">4-2-3-1 (Équilibré)</option>
+          <option value="3-5-2">3-5-2 (Transition)</option>
+          <option value="4-4-2">4-4-2 (Bloc bas)</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="generate-verdict-btn" onclick="generateVerdict()" disabled>
+        <span>Générer Verdict</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div id="verdict-output" class="rapport-output">
+      <div class="rapport-empty">
+        <div class="rapport-empty-icon"><i class="ph ph-diamond"></i></div>
+        <p>Prêt pour le verdict final ? Sélectionnez un joueur pour l'analyse de recrutement.</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:8px">L'algorithme comparera le joueur aux concurrents directs de la Botola.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: TEAMS ANALYSIS ===== -->
+  <div class="page" id="page-teams">
+    <div class="page-header">
+      <h1 class="page-title"><i class="ph ph-shield-chevron"></i> Rendement des Équipes</h1>
+      <p class="page-subtitle">Analyse agrégée · Force offensive vs Stabilité défensive · Top talents par club</p>
+    </div>
+
+    <!-- Team Versus Section -->
+    <div class="section-container" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 24px; margin-bottom: 32px;">
+      <div class="section-title"><i class="ph-bold ph-swords"></i> Comparaison Face-à-Face (Clubs)</div>
+      <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; margin-top: 16px;">
+        <select id="team-vs-a" class="sort-select" onchange="compareTeams()"><option value="">Sélectionnez Club A</option></select>
+        <div style="font-family:var(--font-display); font-weight:900; color:var(--text-muted)">VS</div>
+        <select id="team-vs-b" class="sort-select" onchange="compareTeams()"><option value="">Sélectionnez Club B</option></select>
+      </div>
+      <div id="team-vs-result" style="margin-top: 24px;"></div>
+    </div>
+
+    <div class="filters-container">
+      <div class="filter-group">
+        <label class="sort-label">Trier les clubs par</label>
+        <select id="team-sort-select" class="sort-select" onchange="renderTeamsPage()">
+          <option value="score">Score Global (Moyenne)</option>
+          <option value="attack">Puissance Collective (npxG+xA)</option>
+          <option value="defense">Solidité Défensive (Duels+Tackles)</option>
+          <option value="elite">Nombre de Talents Élite</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="teams-dashboard" class="teams-grid-container">
+      <!-- Teams cards rendered by teams.js -->
+    </div>
+  </div>
+
+</div><!-- end pages-container -->
+
+<!-- ===== PLAYER MODAL ===== -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+<script src="analyse.js"></script>
+<script src="verdict.js"></script>
+<script src="career.js"></script>
+<script src="teams.js"></script>
+</body>
+</html>
